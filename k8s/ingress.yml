@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: student-ingress
+  namespace: student-companion
+  annotations:
+    # removed rewrite-target to preserve paths
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /notes
+            pathType: Prefix
+            backend:
+              service:
+                name: notes-service
+                port:
+                  number: 80
+          - path: /tasks
+            pathType: Prefix
+            backend:
+              service:
+                name: tasks-service
+                port:
+                  number: 80
+          - path: /flashcards
+            pathType: Prefix
+            backend:
+              service:
+                name: flashcards-service
+                port:
+                  number: 80
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: gateway
+                port:
+                  number: 80

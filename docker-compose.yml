@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "9090:80"
+    depends_on:
+      - notes
+      - tasks
+      - flashcards
+
+  notes:
+    build: ./notes-service
+    ports:
+      - "9091:80"
+    volumes:
+      - notes_data:/app/data
+
+  tasks:
+    build: ./tasks-service
+    ports:
+      - "9092:80"
+    volumes:
+      - tasks_data:/app/data
+
+  flashcards:
+    build: ./flashcards-service
+    ports:
+      - "9093:80"
+    volumes:
+      - flashcards_data:/app/data
+
+volumes:
+  notes_data:
+  tasks_data:
+  flashcards_data:
